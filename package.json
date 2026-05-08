@@ -1,0 +1,23 @@
+{
+  "name": "uniai-backend",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "axios": "^1.11.0",
+    "body-parser": "^1.x",
+    "dotenv": "^17.2.1",
+    "ejs": "^3.x",
+    "express": "^4.x",
+    "express-session": "^1.x",
+    "google-auth-library": "^10.2.1",
+    "mongoose": "^7.x",
+    "openai": "^5.12.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}

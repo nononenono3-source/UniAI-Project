@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UniAI - The Future of AI</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Outfit', sans-serif;
+      background: radial-gradient(circle at top left, #0f051d, #1a0841 60%, #000 100%);
+      color: white;
+      margin: 0;
+      overflow-x: hidden;
+      overscroll-behavior: none;
+    }
+
+    /* Floating glowing gradient squares */
+    .floating-squares { position: fixed; top: 0; left: 0; width: 100%; height: 100%; overflow: hidden; z-index: 0; pointer-events: none; }
+    .floating-squares span { position: absolute; display: block; background: linear-gradient(135deg, #ff00cc, #3333ff); opacity: 0.15; animation: floatSquare linear infinite; border-radius: 1rem; filter: blur(2px); }
+    @keyframes floatSquare { 0% { transform: translateY(0) rotate(0deg); opacity: 0.2; } 50% { opacity: 0.4; } 100% { transform: translateY(-1200px) rotate(360deg); opacity: 0.2; } }
+
+    /* Glow + reveal */
+    .hover-reveal { position: relative; overflow: hidden; }
+    .hover-reveal::after { content: ""; position: absolute; left: -100%; top: 0; width: 100%; height: 100%; background: rgba(255,255,255,0.2); transform: skewX(-20deg); transition: left 0.5s; }
+    .hover-reveal:hover::after { left: 120%; }
+    .reveal { opacity: 0; transform: translateY(40px); transition: all 1s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    /* Gradient logo */
+    .logo-text { background: linear-gradient(270deg, #ff00cc, #3333ff, #ff9900, #33ffcc); background-size: 800% 800%; -webkit-background-clip: text; -webkit-text-fill-color: transparent; animation: gradientFlow 8s ease infinite; }
+    @keyframes gradientFlow { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+
+    /* Glow section */
+    .glow-section::before { content: ""; position: absolute; top: -50%; left: -50%; width: 200%; height: 200%; background: radial-gradient(circle, rgba(255,0,200,0.2), transparent 70%), radial-gradient(circle, rgba(100,0,255,0.15), transparent 70%); animation: moveGlow 12s linear infinite; z-index: 0; }
+    @keyframes moveGlow { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .glow-title { animation: glowPulse 3s infinite alternate; }
+    @keyframes glowPulse { from { text-shadow: 0 0 8px #ff00cc, 0 0 15px #6600ff; } to { text-shadow: 0 0 20px #ff33cc, 0 0 40px #9933ff; } }
+
+    /* Hero ring + shapes */
+    .hero-ring { position: absolute; width: 500px; height: 500px; border-radius: 50%; background: conic-gradient(from 0deg, #ff00cc, #3333ff, #ff9900, #33ffcc, #ff00cc); filter: blur(100px); opacity: 0.15; animation: rotateRing 20s linear infinite; z-index: 1; }
+    @keyframes rotateRing { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    .hero-shape { position: absolute; border-radius: 50%; background: radial-gradient(circle, rgba(255,255,255,0.1), transparent 60%); animation: floatShape 8s ease-in-out infinite alternate; z-index: 1; }
+    @keyframes floatShape { from { transform: translateY(0px); } to { transform: translateY(-40px); } }
+  </style>
+</head>
+<body class="relative overflow-y-scroll">
+
+  <!-- Floating Gradient Squares -->
+  <div class="floating-squares" id="floating-squares"></div>
+
+  <!-- Hero -->
+  <section class="min-h-screen flex flex-col items-center justify-center text-center px-4 relative z-10 overflow-hidden">
+      <div id="particles-js" class="absolute w-full h-full top-0 left-0 z-0"></div>
+      <div class="hero-ring"></div>
+      <div class="hero-shape w-40 h-40 top-20 left-10"></div>
+      <div class="hero-shape w-28 h-28 bottom-24 right-16"></div>
+
+       <header class="flex justify-between items-center px-8 py-4 absolute top-0 left-0 w-full z-20">
+        <div class="flex items-center gap-2">
+          <lottie-player src="https://assets10.lottiefiles.com/packages/lf20_zrqthn6o.json"
+            background="transparent" speed="1" style="width:60px; height:60px;" loop autoplay>
+          </lottie-player>
+          <div class="text-2xl font-bold logo-text">UniAI</div>
+        </div>
+        <div class="flex gap-4">
+          <a href="/login" class="px-5 py-2 text-sm border border-purple-400 rounded-lg hover:bg-purple-600/20 transition">Log In</a>
+          <a href="/signup" class="px-5 py-2 text-sm bg-gradient-to-r from-pink-500 to-purple-600 hover:from-pink-600 hover:to-purple-700 rounded-lg shadow-lg">Sign Up Free</a>
+        </div>
+      </header>
+
+      <div id="hero-text" class="relative z-20">
+        <h1 class="text-6xl sm:text-7xl font-extrabold mb-6 tracking-tight 
+                   bg-gradient-to-r from-fuchsia-400 via-purple-400 to-blue-400 
+                   text-transparent bg-clip-text drop-shadow-lg animate-pulse">
+          AI Reimagined
+        </h1>
+        <p class="text-lg sm:text-xl mb-10 text-violet-100 max-w-2xl mx-auto leading-relaxed">
+          Unlock boundless AI possibilities. UniAI fuels your creativity and productivity with multiple models in one place.
+        </p>
+        <a href="/auth/demo" class="px-10 py-4 bg-gradient-to-r from-pink-500 to-purple-600
+           text-white font-semibold rounded-xl shadow-lg transition transform hover:scale-110
+           hover:shadow-pink-500/50 hover:-translate-y-1">
+          🚀 Try UniAI Today
+        </a>
+        <div class="mt-4">
+          <a href="/login" class="text-sm text-violet-300 hover:text-white transition">Already have an account? Login here</a>
+        </div>
+      </div>
+  </section>
+
+  <!-- What is UniAI -->
+  <section class="relative z-10 py-20 px-6 bg-gradient-to-r from-violet-900/30 to-fuchsia-900/30 rounded-3xl mx-6 md:mx-20 mt-10 backdrop-blur-lg reveal glow-section hover-reveal">
+    <div class="max-w-5xl mx-auto text-center relative z-10">
+      <h2 class="text-4xl font-bold mb-4 text-violet-200 glow-title">
+        What is <span class="text-pink-400">UniAI</span>?
+      </h2>
+      <p class="text-lg text-violet-300 mb-8 leading-relaxed">
+        UniAI is your intelligent study companion and AI-powered assistant that combines the best AI models into one seamless platform.
+      </p>
+    </div>
+  </section>
+
+ <!-- Features with Animated Icons -->
+  <section class="py-12 px-6 z-10 relative reveal">
+    <h2 class="text-4xl font-bold text-center text-purple-300 mb-4">Key Features</h2>
+    <p class="text-center text-violet-200 mb-10">Discover what makes our AI interface design unique</p>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-6xl mx-auto">
+      <!-- Card 1 -->
+      <div class="p-6 rounded-2xl bg-purple-900/40 border border-purple-700 hover:scale-105 transition transform hover-reveal shadow-lg">
+        <lottie-player src="https://assets9.lottiefiles.com/packages/lf20_2glqweqs.json" background="transparent" speed="1" style="width:70px; height:70px;" loop autoplay></lottie-player>
+        <h3 class="text-xl font-bold text-fuchsia-300 mb-2">AI-Powered Personalization</h3>
+        <p class="text-violet-200">Dynamic interfaces that adapt to user behavior and preferences in real-time.</p>
+      </div>
+      <!-- Card 2 -->
+      <div class="p-6 rounded-2xl bg-purple-900/40 border border-purple-700 hover:scale-105 transition transform hover-reveal shadow-lg">
+        <lottie-player src="https://assets10.lottiefiles.com/packages/lf20_myejiggj.json" background="transparent" speed="1" style="width:70px; height:70px;" loop autoplay></lottie-player>
+        <h3 class="text-xl font-bold text-fuchsia-300 mb-2">Glassmorphism Effects</h3>
+        <p class="text-violet-200">Modern translucent design elements with backdrop blur.</p>
+      </div>
+      <!-- Card 3 -->
+      <div class="p-6 rounded-2xl bg-purple-900/40 border border-purple-700 hover:scale-105 transition transform hover-reveal shadow-lg">
+        <lottie-player src="https://assets2.lottiefiles.com/packages/lf20_w51pcehl.json" background="transparent" speed="1" style="width:70px; height:70px;" loop autoplay></lottie-player>
+        <h3 class="text-xl font-bold text-fuchsia-300 mb-2">Dynamic Gradients</h3>
+        <p class="text-violet-200">Vibrant, animated color transitions that create engaging visuals.</p>
+      </div>
+      <!-- Card 4 -->
+      <div class="p-6 rounded-2xl bg-purple-900/40 border border-purple-700 hover:scale-105 transition transform hover-reveal shadow-lg">
+        <lottie-player src="https://assets9.lottiefiles.com/packages/lf20_jcikwtux.json" background="transparent" speed="1" style="width:70px; height:70px;" loop autoplay></lottie-player>
+        <h3 class="text-xl font-bold text-fuchsia-300 mb-2">Responsive Design</h3>
+        <p class="text-violet-200">Seamless experience across all devices and screen sizes.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="text-center py-6 text-sm text-violet-400 border-t border-violet-800 z-10 relative">
+    © 2025 UniAI.
+  </footer>
+
+  <!-- Particles.js -->
+  <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+  <script>
+    particlesJS("particles-js", {
+      "particles": { "number": { "value": 80, "density": { "enable": true, "value_area": 800 } }, "color": { "value": "#b76df3" }, "shape": { "type": "circle" }, "opacity": { "value": 0.4, "random": true }, "size": { "value": 3, "random": true }, "line_linked": { "enable": true, "distance": 130, "color": "#db59b7", "opacity": 0.3, "width": 1 }, "move": { "enable": true, "speed": 2 } },
+      "interactivity": { "events": { "onhover": { "enable": true, "mode": "grab" }, "onclick": { "enable": true, "mode": "push" } } }, "retina_detect": true
+    });
+
+    // Floating squares generator
+    const container = document.getElementById("floating-squares");
+    for (let i = 0; i < 20; i++) {
+      const span = document.createElement("span");
+      const size = Math.floor(Math.random() * 90) + 30;
+      span.style.width = `${size}px`;
+      span.style.height = `${size}px`;
+      span.style.left = `${Math.random() * 100}%`;
+      span.style.top = `${Math.random() * 100 + 100}%`;
+      span.style.animationDuration = `${15 + Math.random() * 20}s`;
+      container.appendChild(span);
+    }
+
+    // Scroll reveal
+    const reveals = document.querySelectorAll('.reveal');
+    window.addEventListener('scroll', () => {
+      reveals.forEach(el => {
+        const windowHeight = window.innerHeight;
+        const elementTop = el.getBoundingClientRect().top;
+        if (elementTop < windowHeight - 100) { el.classList.add('visible'); }
+      });
+    });
+  </script>
+  <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+</body>
+</html>

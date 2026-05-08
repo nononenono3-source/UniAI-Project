@@ -1,0 +1,222 @@
+/* Add floating squares (like on index.html) */
+.auth-floating-square {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  animation: float 8s ease-in-out infinite;
+  z-index: 0;
+}
+
+.auth-floating-square.square1 {
+  top: 10%;
+  left: 15%;
+}
+
+.auth-floating-square.square2 {
+  bottom: 10%;
+  right: 20%;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-20px) rotate(5deg);
+  }
+}
+
+/* Ensure auth-container has position relative so squares are contained */
+.auth-container {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2em;
+  background: linear-gradient(120deg, var(--primary) 40%, var(--accent) 80%);
+  background-blend-mode: overlay;
+  overflow: hidden;
+}
+
+/* Glassmorphic Box Already Defined */
+.glass-box {
+  position: relative;
+  z-index: 1;
+}
+
+/* Add social login buttons */
+.oauth-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 1em;
+  margin-top: 1em;
+}
+
+.oauth-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8em;
+  padding: 0.8em;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  color: var(--light);
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.oauth-button:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.03);
+}
+
+.oauth-button img {
+  width: 20px;
+  height: 20px;
+}
+/* frontend/style.css */
+
+body.auth-container {
+  background: linear-gradient(135deg, #1f1c2c, #928dab);
+  background-size: cover;
+  font-family: 'Segoe UI', sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+}
+
+.glass-box {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 20px;
+  box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 2rem;
+  width: 100%;
+  max-width: 400px;
+  color: white;
+  text-align: center;
+}
+
+.auth-title {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.auth-form input {
+  width: 100%;
+  margin: 10px 0;
+  padding: 12px;
+  border-radius: 10px;
+  border: none;
+  outline: none;
+}
+
+.btn-primary {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #00c6ff;
+  color: white;
+  font-weight: bold;
+  margin-top: 10px;
+  cursor: pointer;
+}
+
+.login-options {
+  margin: 20px 0;
+}
+
+.btn-glass {
+  display: block;
+  background: rgba(255, 255, 255, 0.25);
+  color: white;
+  padding: 10px;
+  margin: 8px 0;
+  border-radius: 8px;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.btn-glass:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+.auth-link {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.auth-link a {
+  color: #00c6ff;
+  text-decoration: none;
+}
+.back-home {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  font-size: 1rem;
+  color: #ffffffaa;
+  text-decoration: none;
+  background: rgba(255,255,255,0.05);
+  padding: 8px 12px;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+.back-home:hover {
+  background: rgba(255,255,255,0.15);
+}
+@keyframes pulse-slow {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.2;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.4;
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 12s ease-in-out infinite;
+}
+  #particles-js {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+  }
+
+  .floating-squares span {
+    position: absolute;
+    display: block;
+    width: 20px;
+    height: 20px;
+    background: rgba(255, 255, 255, 0.04);
+    animation: float 12s infinite ease-in-out;
+    border-radius: 5px;
+  }
+
+  .floating-squares span:nth-child(1) { left: 15%; animation-delay: 0s; }
+  .floating-squares span:nth-child(2) { left: 35%; animation-delay: 2s; }
+  .floating-squares span:nth-child(3) { left: 55%; animation-delay: 4s; }
+  .floating-squares span:nth-child(4) { left: 75%; animation-delay: 6s; }
+
+  @keyframes float {
+    0% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(-100px); opacity: 0.3; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
