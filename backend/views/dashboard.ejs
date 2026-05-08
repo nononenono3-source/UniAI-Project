@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>UniAI • AURA Dashboard</title>
+
+  <!-- Tailwind -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.7.77/Tone.js"></script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  /* ========= THEME TOKENS ========= */
+  :root {
+    --theme-bg: #f8fafc;
+    --theme-glass-bg: rgba(255, 255, 255, 0.75);   /* increased opacity */
+    --theme-border-color: rgba(203, 213, 225, 0.8); /* darker border */
+    --theme-primary-accent: #ca8a04;
+    --theme-text-header: #92400e;   /* darker for readability */
+    --theme-text-main: #1e293b;
+    --theme-text-subtle: #475569;   /* less faded */
+    --theme-button-bg: #eab308;
+    --theme-button-text: #111827;
+    --theme-ai-bubble-bg: rgba(241, 245, 249, 0.95); /* stronger contrast */
+    --theme-user-bubble-bg: #facc15;
+    --theme-user-bubble-text: #1e1b4b;
+    --theme-stream-color: rgba(161, 98, 7, 0.85);
+  }
+  body.theme-gold-dark {
+    --theme-bg: #0c0a18;
+    --theme-glass-bg: rgba(12, 10, 24, 0.5);
+    --theme-border-color: rgba(76, 53, 129, 0.4);
+    --theme-primary-accent: #facc15;
+    --theme-text-header: #fde047;
+    --theme-text-main: #e2e8f0;
+    --theme-text-subtle: #94a3b8;
+    --theme-button-bg: #eab308;
+    --theme-button-text: #111827;
+    --theme-ai-bubble-bg: rgba(30, 41, 59, 0.7);
+    --theme-user-bubble-bg: linear-gradient(135deg, #ca8a04, #eab308);
+    --theme-user-bubble-text: #ffffff;
+    --theme-stream-color: rgba(250, 204, 21, 0.75);
+  }
+  body.theme-cyan-light {
+    --theme-bg: #f0f9ff;
+    --theme-glass-bg: rgba(255, 255, 255, 0.8);   /* more solid */
+    --theme-border-color: rgba(148, 163, 184, 0.8); /* stronger border */
+    --theme-primary-accent: #0369a1;
+    --theme-text-header: #0c4a6e;
+    --theme-text-main: #0f172a;
+    --theme-text-subtle: #334155;
+    --theme-button-bg: #06b6d4;
+    --theme-button-text: #ffffff;
+    --theme-ai-bubble-bg: rgba(240, 249, 255, 0.95); /* stronger contrast */
+    --theme-user-bubble-bg: #22d3ee;
+    --theme-user-bubble-text: #0f172a;
+    --theme-stream-color: rgba(34, 211, 238, 0.85);
+  }
+  body.theme-cyan-dark {
+    --theme-bg: #020617;
+    --theme-glass-bg: rgba(15, 23, 42, 0.5);
+    --theme-border-color: rgba(51, 65, 85, 0.45);
+    --theme-primary-accent: #22d3ee;
+    --theme-text-header: #67e8f9;
+    --theme-text-main: #e2e8f0;
+    --theme-text-subtle: #94a3b8;
+    --theme-button-bg: #0891b2;
+    --theme-button-text: #ffffff;
+    --theme-ai-bubble-bg: rgba(30, 41, 59, 0.7);
+    --theme-user-bubble-bg: linear-gradient(135deg, #0891b2, #22d3ee);
+    --theme-user-bubble-text: #ffffff;
+    --theme-stream-color: rgba(34, 211, 238, 0.75);
+  }
+  body.theme-violet-light {
+    --theme-bg: #f5f3ff;
+    --theme-glass-bg: rgba(255, 255, 255, 0.6);
+    --theme-border-color: rgba(221, 214, 254, 0.7);
+    --theme-primary-accent: #7c3aed;
+    --theme-text-header: #6d28d9;
+    --theme-text-main: #1e293b;
+    --theme-text-subtle: #64748b;
+    --theme-button-bg: #8b5cf6;
+    --theme-button-text: #ffffff;
+    --theme-ai-bubble-bg: rgba(241, 245, 249, 0.8);
+    --theme-user-bubble-bg: #a78bfa;
+    --theme-user-bubble-text: #1e293b;
+    --theme-stream-color: rgba(124, 58, 237, 0.7);
+  }
+  body.theme-violet-dark {
+    --theme-bg: #110c1f;
+    --theme-glass-bg: rgba(24, 18, 40, 0.5);
+    --theme-border-color: rgba(88, 28, 135, 0.4);
+    --theme-primary-accent: #a78bfa;
+    --theme-text-header: #c4b5fd;
+    --theme-text-main: #e2e8f0;
+    --theme-text-subtle: #94a3b8;
+    --theme-button-bg: #7c3aed;
+    --theme-button-text: #ffffff;
+    --theme-ai-bubble-bg: rgba(30, 41, 59, 0.7);
+    --theme-user-bubble-bg: linear-gradient(135deg, #6d28d9, #8b5cf6);
+    --theme-user-bubble-text: #ffffff;
+    --theme-stream-color: rgba(167, 139, 250, 0.7);
+  }
+
+  /* Typography */
+  :root {
+    font-size: clamp(14px, 1.5vw, 16px);
+  }
+  h1 {
+    font-size: clamp(1.5rem, 3vw, 2rem);
+  }
+  h2 {
+    font-size: clamp(1.125rem, 2.5vw, 1.25rem);
+    background: linear-gradient(90deg,#ff00cc,#00ffff);
+    -webkit-background-clip: text;
+    background-clip: text;         /* standard property added */
+    -webkit-text-fill-color: transparent;
+    text-fill-color: transparent;
+  }
+  p,
+  button,
+  textarea,
+  a {
+    font-size: clamp(0.9rem, 2vw, 1rem);
+  }
+  .text-xs {
+    font-size: clamp(0.75rem, 1.8vw, 0.875rem);
+  }
+
+  /* Basics */
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--theme-bg);
+    overflow: hidden;
+    color: var(--theme-text-main);
+    transition: background-color 0.5s ease, color 0.5s ease;
+  }
+  h1,
+  h2,
+  .font-orbitron {
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  #cosmic-stream-bg {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+  }
+
+  .glass-pane {
+    background: var(--theme-glass-bg);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--theme-border-color);
+    box-shadow: 0 8px 32px 0 rgba(2, 6, 23, 0.25);
+    transition: all 0.3s ease;
+  }
+  .glass-bubble {
+    background: var(--theme-ai-bubble-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid var(--theme-border-color);
+    box-shadow: 0 4px 16px 0 rgba(2, 6, 23, 0.2);
+  }
+  #sidebar.collapsed {
+    margin-left: -18rem;
+    opacity: 0;
+    transition: margin-left 0.3s ease, opacity 0.3s ease;
+  }
+  #show-sidebar-btn {
+    transition: opacity 0.3s ease, transform 0.3s ease;
+  }
+  #show-sidebar-btn.hidden {
+    opacity: 0;
+    transform: scale(0.9);
+    pointer-events: none;
+  }
+</style>
+
+</head>
+<body class="h-full antialiased">
+  
+  <!-- AURA background -->
+  <canvas id="cosmic-stream-bg"></canvas>
+
+  <!-- Show Sidebar button -->
+  <button id="show-sidebar-btn" class="fixed top-4 left-4 z-50 p-2 glass-pane rounded-lg hidden" title="Show Sidebar">
+    <svg class="w-5 h-5" style="color: var(--theme-text-subtle);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+    </svg>
+  </button>
+
+  <div class="h-full w-full flex flex-row z-10 overflow-hidden" style="--parallax-x: 0px; --parallax-y: 0px;">
+
+
+    <!-- ===== Sidebar ===== -->
+<aside id="sidebar" class="w-72 flex-shrink-0 h-full flex flex-col z-40 p-4 gap-4"
+       style="transform: translate(var(--parallax-x), var(--parallax-y));">
+
+  <!-- Brand / burger -->
+  <div class="glass-pane rounded-xl p-4 flex items-center justify-between flex-shrink-0">
+    <div class="flex items-center gap-2">
+      <div class="font-orbitron text-base tracking-widest" style="color: var(--theme-text-header);">UniAI</div>
+    </div>
+    <button id="sidebar-toggle-btn" class="p-2 rounded-lg hover:bg-slate-700/20" title="Hide Sidebar" aria-label="Hide Sidebar">
+      <svg class="w-5 h-5" style="color: var(--theme-text-subtle);" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- New Chat Button -->
+  <button id="new-chat-btn" class="glass-pane rounded-xl p-3 flex items-center gap-2 hover:bg-slate-700/30 transition-all duration-200 group flex-shrink-0">
+    <svg class="w-5 h-5 group-hover:scale-110 transition-transform" style="color: var(--theme-primary-accent);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+    </svg>
+    <span class="font-semibold text-sm" style="color: var(--theme-text-main);">+ New Chat</span>
+  </button>
+
+  <!-- History -->
+  <div class="glass-pane rounded-xl p-4 flex-1 flex flex-col min-h-0">
+    <h3 class="font-orbitron text-sm mb-2 flex-shrink-0" style="color: var(--theme-text-subtle);">HISTORY</h3>
+    <div id="history-list" class="flex-1 overflow-y-auto -mr-2 pr-2 space-y-1" role="list" aria-label="Conversation History">
+      <a class="flex items-center gap-3 px-3 py-2 rounded-lg text-sm bg-slate-700/20" style="color: var(--theme-primary-accent);" href="#" tabindex="0" aria-current="true">
+        <span class="truncate font-semibold">Current Conversation</span>
+      </a>
+      <!-- Older entries appended here dynamically -->
+    </div>
+  </div>
+
+  <!-- Settings popover -->
+  <div class="relative flex-shrink-0">
+    <button id="settings-btn" class="glass-pane rounded-xl p-4 w-full text-left" aria-haspopup="true" aria-expanded="false" aria-controls="settings-menu">
+      <div class="flex items-center justify-between">
+        <h3 class="font-orbitron text-sm" style="color: var(--theme-text-subtle);">SETTINGS</h3>
+      </div>
+    </button>
+    <% if (user && user.email === 'demo@uniai.local') { %>
+    <a href="/login" class="glass-pane rounded-xl p-3 mt-2 flex items-center gap-2 hover:bg-slate-700/30 transition-all duration-200">
+      <svg class="w-4 h-4" style="color: var(--theme-primary-accent);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+      </svg>
+      <span class="text-sm font-semibold" style="color: var(--theme-text-main);">Standard Login</span>
+    </a>
+    <% } else if (user) { %>
+    <a href="/auth/logout" class="glass-pane rounded-xl p-3 mt-2 flex items-center gap-2 hover:bg-slate-700/30 transition-all duration-200">
+      <svg class="w-4 h-4" style="color: var(--theme-primary-accent);" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+      </svg>
+      <span class="text-sm font-semibold" style="color: var(--theme-text-main);">Logout</span>
+    </a>
+    <% } %>
+    <div id="settings-menu"
+         class="absolute bottom-full mb-2 left-0 w-full glass-pane rounded-xl p-2 shadow-2xl opacity-0 pointer-events-none transform scale-95"
+         role="menu" aria-hidden="true" aria-labelledby="settings-btn">
+      <button id="theme-menu-btn"
+              class="w-full text-left flex items-center gap-2 px-2 py-1.5 rounded-md hover:bg-slate-700/50"
+              style="color: var(--theme-text-main);"
+              role="menuitem">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/>
+        </svg>
+        Themes
+      </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- User info or Demo block -->
+  <div class="glass-pane rounded-xl p-4 flex-shrink-0">
+    <div class="bg-gray-800 rounded-xl w-full p-3 flex flex-col gap-2">
+      <% if (user && user.email && !user.demo) { %>
+        <div class="flex items-center gap-3">
+          <img src="<%= user.avatar || ('https://placehold.co/40x40/ffbe0b/000?text=' + (user.name ? user.name[0].toUpperCase() : 'U')) %>"
+               alt="Avatar" class="w-10 h-10 rounded-full border-2 border-yellow-400" />
+          <div>
+            <div class="font-semibold text-white"><%= user.name || user.email.split('@')[0] || 'User' %></div>
+            <div class="text-gray-400 text-xs"><%= user.email %></div>
+            <div class="text-green-400 text-xs">Online</div>
+          </div>
+        </div>
+      <% } else { %>
+        <div class="flex items-center gap-3">
+          <div class="rounded-full w-10 h-10 border-2 border-yellow-400 bg-yellow-900 flex items-center justify-center font-bold text-yellow-400">
+            D
+          </div>
+          <div>
+            <div class="font-semibold text-white">Demo User</div>
+            <div class="text-gray-400 text-xs">demo@uniai.local</div>
+            <div class="text-green-400 text-xs">Online</div>
+          </div>
+        </div>
+        <a href="/login"
+           class="mt-3 w-full px-4 py-2 rounded bg-yellow-500 hover:bg-yellow-400 shadow text-black font-semibold flex items-center justify-center gap-2 transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 5v14m7-7H5"/>
+          </svg>
+          Login
+        </a>
+      <% } %>
+    </div>
+  </div>
+</aside>
+
+    <!-- ===== Main content ===== -->
+    <main id="main-content" class="flex flex-col flex-1 min-h-0">
+      <!-- Header -->
+      <header class="p-4 flex-shrink-0 flex items-center gap-4 z-10"
+              style="transform: translate(calc(var(--parallax-x) * 0.8), calc(var(--parallax-y) * 0.8));">
+        <h1 class="font-bold text-center flex-1 font-orbitron tracking-widest"
+            style="color: var(--theme-text-header);">TRANSMISSION</h1>
+      </header>
+
+      <!-- Chat + Results -->
+      <div class="flex-1 overflow-y-auto p-4 md:p-6"
+           style="transform: translate(calc(var(--parallax-x) * 0.6), calc(var(--parallax-y) * 0.6));">
+        <div class="max-w-5xl mx-auto space-y-6">
+          <!-- Chat stream -->
+          <div id="chat-container" role="log" aria-live="polite" aria-relevant="additions" class="space-y-6"></div>
+
+          <!-- Model responses grid -->
+          <section id="model-responses" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"></section>
+
+          <!-- Merged answer panel -->
+          <section id="merged-answer" class="hidden">
+            <div class="glass-pane rounded-xl p-4 border-l-4"
+                 style="border-color: var(--theme-primary-accent);">
+              <div class="font-orbitron mb-1" style="color: var(--theme-text-header);">
+                🧠 Merged Intelligent Answer
+              </div>
+              <p id="merged-answer-text" style="color: var(--theme-text-main);"></p>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Input -->
+      <footer class="p-4 flex-shrink-0" style="transform: translate(calc(var(--parallax-x) * 0.8), calc(var(--parallax-y) * 0.8));">
+        <form id="chat-form" class="relative max-w-5xl mx-auto">
+          <div class="relative glass-pane rounded-xl p-1">
+            <textarea id="message-input" rows="1" class="w-full bg-transparent py-3 pl-5 pr-16 resize-none focus:outline-none z-10 relative"
+              placeholder="Transmit your query..." style="color: var(--theme-text-main);"></textarea>
+            <button type="submit"
+              class="absolute right-3 top-1/2 -translate-y-1/2 rounded-full p-2.5 flex items-center justify-center transition-all duration-300 transform hover:scale-110 focus:outline-none focus:ring-2 z-10"
+              style="background-color: var(--theme-button-bg); color: var(--theme-button-text); border-color: var(--theme-primary-accent);">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 12h14m-7-7l7 7-7 7"/>
+              </svg>
+            </button>
+          </div>
+        </form>
+      </footer>
+    </main>
+  </div>
+
+  <!-- ===== Theme modal ===== -->
+  <div id="theme-modal-container"
+       class="fixed inset-0 bg-black/70 z-50 flex items-center justify-center p-4 opacity-0 pointer-events-none transform scale-95">
+    <div id="theme-modal" class="glass-pane !rounded-2xl w-full max-w-md p-6">
+      <h3 class="font-orbitron mb-4" style="color: var(--theme-text-header);">SELECT THEME</h3>
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <button data-theme="theme-gold-light" class="theme-btn flex flex-col items-center justify-center p-3 rounded-lg border-2 border-transparent hover:border-current" style="color:#a16207;">
+          <div class="w-12 h-12 rounded-full bg-yellow-500 border-4 border-slate-200 mb-2"></div><span class="font-semibold">Gold Light</span>
+        </button>
+        <button data-theme="theme-gold-dark" class="theme-btn flex flex-col items-center justify-center p-3 rounded-lg border-2 border-transparent hover:border-current" style="color:#fde047;">
+          <div class="w-12 h-12 rounded-full bg-yellow-400 border-4 border-slate-800 mb-2"></div><span class="font-semibold">Gold Dark</span>
+        </button>
+        <button data-theme="theme-cyan-light" class="theme-btn flex flex-col items-center justify-center p-3 rounded-lg border-2 border-transparent hover:border-current" style="color:#0e7490;">
+          <div class="w-12 h-12 rounded-full bg-cyan-500 border-4 border-slate-200 mb-2"></div><span class="font-semibold">Cyan Light</span>
+        </button>
+        <button data-theme="theme-cyan-dark" class="theme-btn flex flex-col items-center justify-center p-3 rounded-lg border-2 border-transparent hover:border-current" style="color:#67e8f9;">
+          <div class="w-12 h-12 rounded-full bg-cyan-400 border-4 border-slate-800 mb-2"></div><span class="font-semibold">Cyan Dark</span>
+        </button>
+        <button data-theme="theme-violet-light" class="theme-btn flex flex-col items-center justify-center p-3 rounded-lg border-2 border-transparent hover:border-current" style="color: #6d28d9;">
+          <div class="w-12 h-12 rounded-full bg-violet-500 border-4 border-slate-200 mb-2"></div><span class="font-semibold">Amethyst Sky</span></button>
+        <button data-theme="theme-violet-dark" class="theme-btn flex flex-col items-center justify-center p-3 rounded-lg border-2 border-transparent hover:border-current" style="color: #c4b5fd;">
+          <div class="w-12 h-12 rounded-full bg-violet-400 border-4 border-slate-800 mb-2"></div><span class="font-semibold">Violet Dusk</span></button>  
+      </div>
+    </div>
+  </div>
+
+<script>
+
+      /* ====== Utility to escape HTML to prevent XSS ====== */
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, function (m) {
+        return {
+          '&': '&amp;',
+          '<': '&lt;',
+          '>': '&gt;',
+          '"': '&quot;',
+          "'": '&#39;'
+        }[m];
+      });
+    }
+
+  /* ========== DOM References ========== */
+  const body = document.body;
+  const chatContainer = document.getElementById('chat-container');
+  const modelGrid = document.getElementById('model-responses');
+  const mergedPanel = document.getElementById('merged-answer'); // fixed id
+  const mergedText = document.getElementById('merged-answer-text'); // fixed id
+  const sidebar = document.getElementById('sidebar');
+  const sidebarToggleBtn = document.getElementById('sidebar-toggle-btn');
+  const showSidebarBtn = document.getElementById('show-sidebar-btn');
+  const settingsBtn = document.getElementById('settings-btn');
+  const settingsMenu = document.getElementById('settings-menu');
+  const themeMenuBtn = document.getElementById('theme-menu-btn');
+  const themeModalContainer = document.getElementById('theme-modal-container');
+  const historyList = document.getElementById('history-list');
+  const form = document.getElementById('chat-form');
+  const input = document.getElementById('message-input'); // fixed id
+  const bgCanvas = document.getElementById('cosmic-stream-bg');
+  const bgCtx = bgCanvas.getContext('2d');
+
+  /* ========== Helpers ========== */
+  function getCssVar(v) {
+    return getComputedStyle(body).getPropertyValue(v).trim();
+  }
+  function autoGrowTextArea(t) {
+    t.style.height = 'auto'; t.style.height = t.scrollHeight + 'px';
+  }
+  function escapeHtml(str) {
+    return str.replace(/[&<>"']/g, (m) => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    })[m]);
+  }
+  function appendMessage(sender, text) {
+    const wrapper = document.createElement('div');
+    if (sender === 'user') {
+      wrapper.innerHTML = `<div class="flex justify-end mb-4"><div class="rounded-xl rounded-br-none p-4 shadow max-w-xl bg-yellow-400 text-black whitespace-pre-wrap">${escapeHtml(text)}</div></div>`;
+    } else {
+      wrapper.innerHTML = `<div class="flex justify-start mb-4"><div class="rounded-xl p-4 shadow max-w-xl bg-white text-gray-900 whitespace-pre-wrap">${escapeHtml(text)}</div></div>`;
+    }
+    chatContainer.appendChild(wrapper);
+    chatContainer.scrollTop = chatContainer.scrollHeight;
+  }
+
+  /* ========== Background Animation ========== */
+  let particles = [];
+  let mouse = { x: undefined, y: undefined };
+  function setupCanvas() {
+    bgCanvas.width = window.innerWidth;
+    bgCanvas.height = window.innerHeight;
+    particles = [];
+    for (let i = 0; i < 220; i++) {
+      particles.push({
+        x: Math.random() * bgCanvas.width,
+        y: Math.random() * bgCanvas.height,
+        z: Math.random() * 1000,
+        size: 1.5,
+      });
+    }
+  }
+  function animate() {
+    const cx = bgCanvas.width / 2;
+    const cy = bgCanvas.height / 2;
+    const mx = mouse.x ?? cx;
+    const my = mouse.y ?? cy;
+    bgCtx.fillStyle = 'rgba(0,0,0,0.1)';
+    bgCtx.fillRect(0, 0, bgCanvas.width, bgCanvas.height);
+    const color = getCssVar('--theme-stream-color');
+    particles.forEach((p) => {
+      p.z -= 2;
+      if (p.z <= 0) {
+        p.x = Math.random() * bgCanvas.width;
+        p.y = Math.random() * bgCanvas.height;
+        p.z = 1000;
+      }
+      const k = 128 / p.z;
+      const px = (p.x - cx) * k + cx + (mx - cx) * 0.1;
+      const py = (p.y - cy) * k + cy + (my - cy) * 0.1;
+      const size = (1 - p.z / 1000) * p.size;
+      const alpha = 1 - p.z / 1000;
+      bgCtx.beginPath();
+      bgCtx.arc(px, py, size, 0, Math.PI * 2);
+      bgCtx.fillStyle = color.replace(/[\d.]+\)$/, `${alpha})`);
+      bgCtx.fill();
+    });
+    requestAnimationFrame(animate);
+  }
+  window.addEventListener('resize', setupCanvas);
+  window.addEventListener('mousemove', (e) => {
+    mouse.x = e.clientX;
+    mouse.y = e.clientY;
+    const cx = window.innerWidth / 2;
+    const cy = window.innerHeight / 2;
+    document.documentElement.style.setProperty('--parallax-x', `${(e.clientX - cx) * -0.01}px`);
+    document.documentElement.style.setProperty('--parallax-y', `${(e.clientY - cy) * -0.01}px`);
+  });
+
+  /* ===== Sidebar & UI Logic ===== */
+  const newChatBtn = document.getElementById('new-chat-btn');
+  let activeConversationId = null;
+
+  newChatBtn.addEventListener('click', () => {
+    // Clear message display area
+    chatContainer.innerHTML = '';
+    // Reset active conversation ID
+    activeConversationId = null;
+    // Update URL to /dashboard (remove any specific chat ID)
+    window.history.pushState({}, '', '/dashboard');
+    // Focus on input
+    input.focus();
+  });
+
+  sidebarToggleBtn.addEventListener('click', () => {
+    sidebar.classList.add('collapsed');
+    showSidebarBtn.classList.remove('hidden');
+  });
+  showSidebarBtn.addEventListener('click', () => {
+    sidebar.classList.remove('collapsed');
+    showSidebarBtn.classList.add('hidden');
+  });
+  settingsBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    settingsMenu.classList.toggle('opacity-0');
+    settingsMenu.classList.toggle('pointer-events-none');
+    settingsMenu.classList.toggle('scale-95');
+  });
+  document.addEventListener('click', (e) => {
+    if (!settingsMenu.contains(e.target) && !settingsBtn.contains(e.target)) {
+      settingsMenu.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
+    }
+  });
+  function openThemeModal() {
+    themeModalContainer.classList.remove('opacity-0', 'pointer-events-none', 'scale-95');
+  }
+  function closeThemeModal() {
+    themeModalContainer.classList.add('opacity-0', 'pointer-events-none', 'scale-95');
+  }
+  themeMenuBtn.addEventListener('click', openThemeModal);
+  themeModalContainer.addEventListener('click', (e) => {
+    if (e.target === themeModalContainer) closeThemeModal();
+  });
+  function applyTheme(theme) {
+    body.className = 'h-full antialiased';
+    if (theme !== 'theme-light') {
+      body.classList.add(theme);
+    }
+    localStorage.setItem('theme', theme);
+  }
+  document.querySelectorAll('.theme-btn').forEach((btn) =>
+    btn.addEventListener('click', () => {
+      applyTheme(btn.dataset.theme);
+      closeThemeModal();
+    })
+  );
+
+  /* ========== Load History ========== */
+  async function loadHistory() {
+    historyList.innerHTML = '';
+    try {
+      const res = await fetch('/api/ai/history');
+      if (!res.ok) throw new Error('Failed to load');
+      const data = await res.json();
+      data.histories.forEach((conv) => {
+        const title = conv.title || 'Untitled';
+        const last = conv.messages.find((m) => m.role === 'ai')?.content || '';
+        addHistoryItem(title, last);
+      });
+    } catch (e) {
+      console.error('History load err:', e);
+    }
+  }
+
+  /* ========== Add History Item ========== */
+  function addHistoryItem(q, a) {
+    const item = document.createElement('a');
+    item.setAttribute('tabindex', '0');
+    item.className = 'flex items-start gap-3 px-3 py-2 rounded cursor-pointer hover:bg-gray-700';
+    item.style.color = getCssVar('--text');
+    item.textContent = q.length > 40 ? q.substring(0, 37) + '...' : q;
+    item.title = a || '';
+    item.addEventListener('click', () => {
+      chatContainer.innerHTML = '';
+      appendMessage('user', q);
+      appendMessage('ai', a);
+    });
+    historyList.appendChild(item);
+  }
+
+      /* ======= Append a chat message ======= */
+    function appendMessage(sender, text) {
+      const wrapper = document.createElement('div');
+      if (sender === 'user') {
+        wrapper.innerHTML = `<div class="flex justify-end mb-4"><div class="rounded-xl rounded-br-none p-4 shadow max-w-xl bg-yellow-400 text-black whitespace-pre-wrap">${escapeHtml(text)}</div></div>`;
+      } else {
+        wrapper.innerHTML = `<div class="flex justify-start mb-4"><div class="rounded-xl p-4 shadow max-w-xl bg-white text-gray-900 whitespace-pre-wrap">${escapeHtml(text)}</div></div>`;
+      }
+      chatContainer.appendChild(wrapper);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+  /* ========== Streaming Logic ========== */
+  function startSSEStream(query) {
+    const evtSource = new EventSource(`/api/ai/stream?q=${encodeURIComponent(query)}`);
+    let modelOutputs = {};
+    modelGrid.innerHTML = '';
+    mergedPanel.classList.add('hidden');
+
+    evtSource.onmessage = (event) => {
+      const data = JSON.parse(event.data);
+      if (data.type === 'model') {
+        if (!modelOutputs[data.model]) modelOutputs[data.model] = '';
+        modelOutputs[data.model] += data.text || '';
+        updateModelOutputs(modelOutputs);
+      } else if (data.type === 'merged') {
+        mergedText.textContent = data.text;
+        mergedPanel.classList.remove('hidden');
+      } else if (data.type === 'final') {
+        appendMessage('ai', data.text);
+        evtSource.close();
+      } else if (data.type === 'error') {
+        mergedText.textContent = `Error: ${data.message}`;
+        mergedPanel.classList.remove('hidden');
+        evtSource.close();
+      }
+    };
+
+    evtSource.onerror = (e) => {
+      console.error('SSE Error:', e);
+      evtSource.close();
+    };
+  }
+
+  function updateModelOutputs(outputs) {
+    modelGrid.innerHTML = '';
+    for (const [model, text] of Object.entries(outputs)) {
+      const card = document.createElement('div');
+      card.className = 'glass-pane rounded-xl p-4 mb-3';
+      card.innerHTML = `<h3 class="font-orbitron mb-2">${escapeHtml(model)}</h3><pre>${escapeHtml(text)}</pre>`;
+      modelGrid.appendChild(card);
+    }
+  }
+
+  /* ========== Form Submission ========== */
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const query = input.value.trim();
+    if (!query) return;
+
+    input.value = '';
+    appendMessage('user', query);
+
+    try {
+      let res;
+      let data;
+
+      // Use existing conversation if we have one, otherwise create new
+      if (activeConversationId) {
+        res = await fetch(`/api/ai/${activeConversationId}/message`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ message: query }),
+        });
+      } else {
+        res = await fetch('/api/ai/query', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query }),
+        });
+      }
+
+      if (!res.ok) throw new Error('Failed to get AI response');
+
+      data = await res.json();
+
+      if (data.response) {
+        appendMessage('ai', data.response);
+      } else if (data.mergedAnswer) {
+        appendMessage('ai', data.mergedAnswer);
+      } else {
+        appendMessage('ai', 'AI response unavailable. Please try again.');
+      }
+
+      // Update active conversation ID if this was a new conversation
+      if (data.conversationId && !activeConversationId) {
+        activeConversationId = data.conversationId;
+        // Reload history to show new conversation
+        loadHistory();
+      }
+    } catch (err) {
+      console.error('Error sending message:', err);
+      appendMessage('ai', '⚠️ AI service temporarily unavailable. Using graceful fallback mode. Please try again.');
+    }
+  });
+  input.addEventListener('input', () => autoGrowTextArea(input));
+
+  /* ========== Initialization ========== */
+  window.onload = () => {
+    const savedTheme = localStorage.getItem('theme') || 'theme-gold-dark';
+    applyTheme(savedTheme);
+    setupCanvas();
+    animate();
+    loadHistory();
+    appendMessage('ai', '🧠 UniAI ready. Awaiting your input...');
+    autoGrowTextArea(input);
+  };
+</script>
+</body>
+</html>
